@@ -2,12 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="فرسان الغد" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>مدرسة فرسان الغد — Forsan Alghad School</title>
   <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
   <meta name="description" content="الموقع الرسمي ونظام الإدارة المدرسي لمدرسة فرسان الغد - مدينة العاشر من رمضان، مصر. تطوير Niloé Studio." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <style>
     :root {
       --brand: #2B8FAF;
@@ -684,7 +692,7 @@
       </div>
 
       <form id="loginForm" class="p-5 space-y-3.5">
-        <div class="space-y-2">
+        <div class="space-y-2 hidden">
           <label class="block text-xs font-extrabold text-muted" data-i18n="roleLbl">اختر الصفة</label>
           <div id="loginRoleCards" class="grid grid-cols-3 gap-2">
             <button type="button" data-role="student" class="login-role-card active">
@@ -708,11 +716,11 @@
         </div>
 
         <div class="space-y-1.5">
-          <label class="block text-xs font-extrabold text-muted" data-i18n="loginNameLbl">الاسم الكامل</label>
-          <input id="loginName" type="text" required value="" placeholder="الاسم الكامل" class="input-apple rounded-2xl py-2.5 px-4 font-semibold text-sm" />
+          <label class="block text-xs font-extrabold text-muted" data-i18n="loginEmailLbl">البريد الإلكتروني</label>
+          <input id="loginName" type="email" inputmode="email" autocomplete="username" dir="ltr" required value="" placeholder="name@example.com" class="input-apple rounded-2xl py-2.5 px-4 font-semibold text-sm" />
         </div>
 
-        <div class="space-y-1.5" id="loginExtraWrap">
+        <div class="space-y-1.5" id="loginExtraWrap" style="display:none">
           <label id="loginExtraLabel" class="block text-xs font-extrabold text-muted">الصف / الشعبة</label>
           <select id="loginExtraSelect" class="input-apple rounded-2xl py-2.5 px-4 font-semibold text-sm"></select>
         </div>
@@ -720,13 +728,13 @@
         <div class="space-y-1.5">
           <label class="block text-xs font-extrabold text-muted" id="loginPassLabel">كلمة المرور</label>
           <div class="relative">
-            <input id="loginPassword" type="password" required minlength="4" placeholder="••••••••" class="input-apple rounded-2xl py-2.5 px-4 pe-11 font-semibold text-sm" />
+            <input id="loginPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••" class="input-apple rounded-2xl py-2.5 px-4 pe-11 font-semibold text-sm" />
             <button type="button" id="toggleLoginPass" aria-label="Show password" class="absolute top-1/2 -translate-y-1/2 end-3 text-muted hover:text-brand text-xs font-bold">👁</button>
           </div>
         </div>
 
         <button type="submit" class="uj-id-pill w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-lg" data-i18n="enterDashboardBtn">دخول إلى النظام</button>
-        <p class="text-[10px] text-center text-muted font-medium" data-i18n="authSecurityNote">يتم حفظ الجلسة محلياً داخل جهازك دون تخزين كلمة المرور.</p>
+        <p class="text-[10px] text-center text-muted font-medium" data-i18n="authSecurityNote">الدخول مؤمَّن عبر خادم سحابي، ولا تُخزَّن كلمة المرور على جهازك.</p>
       </form>
     </div>
   </div>
@@ -825,8 +833,8 @@
         uploadLogoCta: 'ارفع الشعار واستخرج الألوان',
         footerDesc: 'بيئة تعليمية حديثة لجميع المراحل الدراسية في مدينة العاشر من رمضان، مصر.',
         loginTitle: 'الدخول إلى نظام الإدارة', loginSub: 'بوابة تجريبية بصلاحيات متعددة الأدوار',
-        roleLbl: 'الدور الوظيفي', loginNameLbl: 'الاسم الكامل', enterDashboardBtn: 'دخول إلى لوحة التحكم',
-        authSecurityNote: 'ملاحظة أمنية: هذا النموذج يحفظ البيانات محلياً في IndexedDB بدون خادم. للنسخة الإنتاجية يُربط تسجيل الدخول بخادم مشفّر دون تخزين كلمات مرور في الواجهة الأمامية.',
+        roleLbl: 'الدور الوظيفي', loginNameLbl: 'الاسم الكامل', loginEmailLbl: 'البريد الإلكتروني', enterDashboardBtn: 'دخول إلى لوحة التحكم',
+        authSecurityNote: 'الدخول مؤمَّن عبر خادم سحابي، ولا تُخزَّن كلمة المرور على جهازك.',
         backToSite: 'الموقع العام', logoutBtn: 'تسجيل الخروج',
         heroBadge: 'مدرسة فرسان الغد • مدينة العاشر من رمضان',
         heroTitle: 'نصنع قادة الغد ببيئة تعليمية حديثة وملهمة',
@@ -859,8 +867,8 @@
         uploadLogoCta: 'Logo Yükle ve Renkleri Çıkar',
         footerDesc: '10 Ramazan Şehri, Mısır’da tüm eğitim kademeleri için modern eğitim ortamı.',
         loginTitle: 'Yönetim Paneline Giriş', loginSub: 'Çok rollü demo erişim kapısı',
-        roleLbl: 'Kullanıcı Rolü', loginNameLbl: 'Ad Soyad', enterDashboardBtn: 'Panele Gir',
-        authSecurityNote: 'Güvenlik notu: Bu sürüm verileri tarayıcıda IndexedDB üzerinde saklar. Üretim ortamında şifreli arka uç kimlik doğrulaması kullanılmalıdır.',
+        roleLbl: 'Kullanıcı Rolü', loginNameLbl: 'Ad Soyad', loginEmailLbl: 'E-posta', enterDashboardBtn: 'Panele Gir',
+        authSecurityNote: 'Giriş bulut sunucusu ile güvence altındadır; şifre cihazınızda saklanmaz.',
         backToSite: 'Genel Site', logoutBtn: 'Çıkış Yap',
         heroBadge: 'Forsan Alghad Okulu • 10 Ramazan Şehri',
         heroTitle: 'Modern ve İlham Veren Bir Eğitimle Geleceğin Liderlerini Yetiştiriyoruz',
@@ -1034,6 +1042,64 @@
         tx.objectStore('store').put({ key: 'main', value: dbData, updatedAt: new Date().toISOString() });
         await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
       } catch (_) {}
+    }
+
+    // ==================== SUPABASE (REAL LOGIN + CLOUD DATA) ====================
+    const SUPABASE_URL = 'https://spunjfbfsssrjayrulyb.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwdW5qZmJmc3NzcmpheXJ1bHliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDA0ODksImV4cCI6MjExMzE3NjQ4OX0.FpjgJd8t2rVQu6yZJcfxs9Xee9xvur9Wob9Eb6uU-9I';
+    let sb = null;
+    let sbProfile = null;
+    let sbViolations = [];
+    try {
+      if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+    } catch (_) { sb = null; }
+
+    async function sbLoadMyData(userId) {
+      const [p, v] = await Promise.all([
+        sb.from('profiles').select('role, full_name').eq('id', userId).maybeSingle(),
+        sb.from('violations').select('id,title_ar,title_tr,level,date').eq('user_id', userId).order('date', { ascending: false })
+      ]);
+      sbProfile = p.data || null;
+      const nm = (sbProfile && sbProfile.full_name) || '';
+      sbViolations = (v.data || []).map(r => ({ id: r.id, target: 'student', name: nm, titleAr: r.title_ar, titleTr: r.title_tr || r.title_ar, date: r.date, level: r.level }));
+      return { role: sbProfile ? sbProfile.role : null, name: nm };
+    }
+
+    async function sbSignIn(email, password) {
+      if (!sb) return { ok: false, msgAr: 'تعذّر تحميل خدمة الدخول، تحقق من الإنترنت', msgTr: 'Giriş hizmeti yüklenemedi, internetinizi kontrol edin' };
+      let data, error;
+      try { ({ data, error } = await sb.auth.signInWithPassword({ email, password })); }
+      catch (_) { return { ok: false, msgAr: 'تعذّر الاتصال بالخادم، حاول مرة أخرى', msgTr: 'Sunucuya bağlanılamadı, tekrar deneyin' }; }
+      if (error || !data || !data.user) return { ok: false, msgAr: 'البريد الإلكتروني أو كلمة المرور غير صحيحة', msgTr: 'E-posta veya şifre hatalı' };
+      const me = await sbLoadMyData(data.user.id);
+      if (!me.role) {
+        await sb.auth.signOut();
+        return { ok: false, msgAr: 'هذا الحساب غير مفعّل، راجع الإدارة', msgTr: 'Bu hesap etkin değil, yönetime başvurun' };
+      }
+      prefs.role = me.role; prefs.userName = me.name; prefs.sectionOrJob = '';
+      savePrefs();
+      return { ok: true };
+    }
+
+    async function sbSignOut() {
+      try { if (sb) await sb.auth.signOut(); } catch (_) {}
+      sbViolations = []; sbProfile = null;
+    }
+
+    async function sbRestoreSession() {
+      const clear = () => { if (prefs.role) { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); } };
+      if (!sb) { clear(); return; }
+      try {
+        const { data } = await sb.auth.getSession();
+        const u = data && data.session && data.session.user;
+        if (!u) { clear(); return; }
+        const me = await sbLoadMyData(u.id);
+        if (me.role) { prefs.role = me.role; prefs.userName = me.name; savePrefs(); } else { clear(); }
+      } catch (_) {}
+    }
+
+    function getViolations() {
+      return (sbProfile && sbProfile.role === 'student') ? sbViolations : (dbData.violations || []);
     }
 
     // ==================== HELPERS ====================
@@ -1654,7 +1720,7 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs text-muted font-bold tabular-nums">${(() => {
-                    const allV = dbData.violations || [];
+                    const allV = getViolations();
                     if (prefs.role === 'admin') return allV.filter(v => v.target !== 'parent' && v.level !== 'none').length;
                     const nm = (prefs.userName || '').trim();
                     return allV.filter(v => v.target === 'student' && v.level !== 'none' && (!nm || !v.name || v.name === '—' || v.name.includes(nm))).length;
@@ -1763,7 +1829,7 @@
           });
         });
         document.getElementById('acctViolationsBtn')?.addEventListener('click', () => {
-          const allV = dbData.violations || [];
+          const allV = getViolations();
           const isAdm = prefs.role === 'admin';
           const nm = (prefs.userName || '').trim();
           const vs = isAdm
@@ -1802,7 +1868,7 @@
           navigatePublic(b.dataset.acctGo);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }));
-        document.getElementById('acctLogoutBtn')?.addEventListener('click', () => openConfirm(isAr ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', isAr ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); renderPublicPage('account'); showToast(isAr ? 'تم تسجيل الخروج' : 'Çıkış yapıldı'); }));
+        document.getElementById('acctLogoutBtn')?.addEventListener('click', () => openConfirm(isAr ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', isAr ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); sbSignOut(); renderPublicPage('account'); showToast(isAr ? 'تم تسجيل الخروج' : 'Çıkış yapıldı'); }));
         return;
       }
 
@@ -2496,7 +2562,7 @@
       const isAr = prefs.lang === 'ar';
       const roleVal = prefs.role || 'student';
       document.getElementById('loginRole').value = roleVal;
-      document.getElementById('loginName').value = prefs.userName || '';
+      document.getElementById('loginName').value = '';
       document.getElementById('loginPassword').value = '';
       document.querySelectorAll('#loginRoleCards .login-role-card').forEach(card => {
         card.classList.toggle('active', card.dataset.role === roleVal);
@@ -3289,6 +3355,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       loadPrefs();
       await loadDB();
+      await sbRestoreSession();
       applyBrandAndTheme();
       const syncFromHash = () => {
         const raw = (window.location.hash || '').replace(/^#\/?/, '');
@@ -3434,20 +3501,27 @@
       document.getElementById('closeCrudModal').addEventListener('click', closeCrud);
       document.getElementById('crudModal').addEventListener('click', e => { if (e.target.id === 'crudModal') closeCrud(); });
 
-      document.getElementById('loginForm').addEventListener('submit', e => {
+      document.getElementById('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
+        const isAr = prefs.lang === 'ar';
+        const email = document.getElementById('loginName').value.trim();
         const pwd = document.getElementById('loginPassword').value;
-        if (!pwd || pwd.length < 4) {
-          showToast(prefs.lang === 'ar' ? 'أدخل كلمة مرور من 4 أحرف على الأقل' : 'En az 4 karakterli şifre girin');
+        if (!email || !pwd) {
+          showToast(isAr ? 'أدخل البريد الإلكتروني وكلمة المرور' : 'E-posta ve şifre girin');
           return;
         }
-        prefs.role = document.getElementById('loginRole').value;
-        prefs.userName = document.getElementById('loginName').value.trim();
-        prefs.sectionOrJob = document.getElementById('loginExtraSelect').value;
-        savePrefs();
-        document.getElementById('loginModal').classList.add('hidden');
-        currentAdminTab = 'dashboard';
-        enterAdminShell();
+        const btn = e.target.querySelector('button[type="submit"]');
+        if (btn) btn.disabled = true;
+        try {
+          const res = await sbSignIn(email, pwd);
+          if (!res.ok) { showToast(isAr ? res.msgAr : res.msgTr); return; }
+          document.getElementById('loginPassword').value = '';
+          document.getElementById('loginModal').classList.add('hidden');
+          currentAdminTab = 'dashboard';
+          enterAdminShell();
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
 
       document.getElementById('openAdminSidebar').addEventListener('click', (e) => {
@@ -3494,7 +3568,7 @@
         });
         menu.querySelector('#dotsLogoutBtn').addEventListener('click', () => {
           menu.classList.add('hidden');
-          openConfirm(isAr ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', isAr ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); exitAdminShell(); });
+          openConfirm(isAr ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', isAr ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); sbSignOut(); exitAdminShell(); });
         });
         menu.classList.remove('hidden');
       });
@@ -3506,7 +3580,7 @@
       });
       document.getElementById('closeAdminSidebar').addEventListener('click', () => document.getElementById('adminSidebar').classList.add('-translate-x-full', 'rtl:translate-x-full'));
       document.getElementById('backToSiteBtn').addEventListener('click', exitAdminShell);
-      document.getElementById('logoutBtn').addEventListener('click', () => openConfirm(prefs.lang === 'ar' ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', prefs.lang === 'ar' ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); exitAdminShell(); }));
+      document.getElementById('logoutBtn').addEventListener('click', () => openConfirm(prefs.lang === 'ar' ? 'تأكيد تسجيل الخروج' : 'Çıkış Onayı', prefs.lang === 'ar' ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Çıkış yapmak istediğinizden emin misiniz?', () => { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); sbSignOut(); exitAdminShell(); }));
       window.addEventListener('scroll', () => {
         const hdr = document.getElementById('adminIosHeader');
         if (hdr) hdr.classList.toggle('scrolled', window.scrollY > 12);
