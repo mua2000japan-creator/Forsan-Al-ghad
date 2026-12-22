@@ -1054,11 +1054,25 @@
       if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
     } catch (_) { sb = null; }
 
+    const SB_CACHE_KEY = 'forsan_sb_cache';
+    function sbReadCache() { try { return JSON.parse(localStorage.getItem(SB_CACHE_KEY) || 'null'); } catch (_) { return null; } }
+    function sbWriteCache(uid, me) {
+      try { localStorage.setItem(SB_CACHE_KEY, JSON.stringify({ uid, role: me.role, name: me.name, violations: sbViolations, at: Date.now() })); } catch (_) {}
+    }
+    function sbClearCache() { try { localStorage.removeItem(SB_CACHE_KEY); } catch (_) {} }
+    function sbApplyCache(c) {
+      sbProfile = { role: c.role, full_name: c.name };
+      sbViolations = c.violations || [];
+      prefs.role = c.role; prefs.userName = c.name; savePrefs();
+    }
+    function sbIsNetErr(e) { return !!e && (e.status === 0 || /fetch|network|load failed/i.test(String(e.message || ''))); }
+
     async function sbLoadMyData(userId) {
       const [p, v] = await Promise.all([
         sb.from('profiles').select('role, full_name').eq('id', userId).maybeSingle(),
         sb.from('violations').select('id,title_ar,title_tr,level,date').eq('user_id', userId).order('date', { ascending: false })
       ]);
+      if (sbIsNetErr(p.error) || sbIsNetErr(v.error)) return { role: null, name: '', networkError: true };
       sbProfile = p.data || null;
       const nm = (sbProfile && sbProfile.full_name) || '';
       sbViolations = (v.data || []).map(r => ({ id: r.id, target: 'student', name: nm, titleAr: r.title_ar, titleTr: r.title_tr || r.title_ar, date: r.date, level: r.level }));
@@ -1066,36 +1080,68 @@
     }
 
     async function sbSignIn(email, password) {
+      const offAr = 'تسجيل الدخول يحتاج إنترنت، اتصل ثم حاول مرة أخرى';
+      const offTr = 'Giriş için internet gerekir, bağlanıp tekrar deneyin';
       if (!sb) return { ok: false, msgAr: 'تعذّر تحميل خدمة الدخول، تحقق من الإنترنت', msgTr: 'Giriş hizmeti yüklenemedi, internetinizi kontrol edin' };
+      if (!navigator.onLine) return { ok: false, msgAr: offAr, msgTr: offTr };
       let data, error;
       try { ({ data, error } = await sb.auth.signInWithPassword({ email, password })); }
-      catch (_) { return { ok: false, msgAr: 'تعذّر الاتصال بالخادم، حاول مرة أخرى', msgTr: 'Sunucuya bağlanılamadı, tekrar deneyin' }; }
+      catch (_) { return { ok: false, msgAr: offAr, msgTr: offTr }; }
+      if (sbIsNetErr(error)) return { ok: false, msgAr: offAr, msgTr: offTr };
       if (error || !data || !data.user) return { ok: false, msgAr: 'البريد الإلكتروني أو كلمة المرور غير صحيحة', msgTr: 'E-posta veya şifre hatalı' };
       const me = await sbLoadMyData(data.user.id);
+      if (me.networkError) return { ok: false, msgAr: offAr, msgTr: offTr };
       if (!me.role) {
         await sb.auth.signOut();
         return { ok: false, msgAr: 'هذا الحساب غير مفعّل، راجع الإدارة', msgTr: 'Bu hesap etkin değil, yönetime başvurun' };
       }
       prefs.role = me.role; prefs.userName = me.name; prefs.sectionOrJob = '';
       savePrefs();
+      sbWriteCache(data.user.id, me);
       return { ok: true };
     }
 
     async function sbSignOut() {
-      try { if (sb) await sb.auth.signOut(); } catch (_) {}
+      // Clear everything locally first, so it also works offline.
+      sbClearCache();
       sbViolations = []; sbProfile = null;
+      prefs.userName = ''; prefs.sectionOrJob = ''; savePrefs();
+      try { if (sb) await sb.auth.signOut(); } catch (_) {}
+      // supabase-js keeps the stored session if the server cannot be reached.
+      try {
+        const ref = new URL(SUPABASE_URL).hostname.split('.')[0];
+        ['', '-code-verifier', '-user'].forEach(x => localStorage.removeItem('sb-' + ref + '-auth-token' + x));
+      } catch (_) {}
     }
 
     async function sbRestoreSession() {
       const clear = () => { if (prefs.role) { prefs.role = null; prefs.sectionOrJob = ''; savePrefs(); } };
-      if (!sb) { clear(); return; }
+      const cache = sbReadCache();
+      const useCache = () => {
+        if (cache && prefs.role) {
+          sbApplyCache(cache);
+          try { showToast(prefs.lang === 'ar' ? 'أنت غير متصل — تُعرض آخر بيانات محفوظة' : 'Çevrimdışısınız — son kaydedilen veriler gösteriliyor'); } catch (_) {}
+          return true;
+        }
+        return false;
+      };
+      if (!sb || !navigator.onLine) { if (!useCache()) clear(); return; }
       try {
-        const { data } = await sb.auth.getSession();
+        const { data, error } = await sb.auth.getSession();
         const u = data && data.session && data.session.user;
-        if (!u) { clear(); return; }
+        if (!u) {
+          if (sbIsNetErr(error) && useCache()) return;
+          clear(); sbClearCache(); return;
+        }
         const me = await sbLoadMyData(u.id);
-        if (me.role) { prefs.role = me.role; prefs.userName = me.name; savePrefs(); } else { clear(); }
-      } catch (_) {}
+        if (me.networkError) { if (!useCache()) clear(); return; }
+        if (me.role) { prefs.role = me.role; prefs.userName = me.name; savePrefs(); sbWriteCache(u.id, me); }
+        else { clear(); }
+      } catch (_) { if (!useCache()) clear(); }
+    }
+
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
 
     function getViolations() {
@@ -2571,6 +2617,18 @@
       document.getElementById('loginModal').classList.remove('hidden');
     }
 
+    function isSafeBackup(value, key = '') {
+      if (typeof value === 'string') {
+        if (/[<>]/.test(value)) return false;
+        if (/^id$|Id$/.test(key)) return /^[\w-]*$/.test(value);
+        if (/logoDataUrl/i.test(key)) return value === '' || /^data:image\/(png|jpe?g|webp|svg\+xml);base64,[A-Za-z0-9+/=]*$/.test(value);
+        if (/color|brand|accent/i.test(key)) return value === '' || /^#[0-9a-fA-F]{3,8}$/.test(value);
+        return true;
+      }
+      if (value && typeof value === 'object') return Object.entries(value).every(([k, v]) => isSafeBackup(v, Array.isArray(value) ? key : k));
+      return true;
+    }
+
     function canManage(section) {
       if (prefs.role === 'admin') return true;
       if (prefs.role === 'teacher') return ['dashboard', 'attendance', 'grades', 'schedules'].includes(section);
@@ -2646,6 +2704,8 @@
     }
 
     function renderAdminTab(tab, opts = {}) {
+      if (!prefs.role) return;
+      if (!canManage(tab)) { tab = 'dashboard'; currentAdminTab = 'dashboard'; }
       document.getElementById('adminPageTitle').textContent = t('adm_' + tab);
       const c = document.getElementById('adminContent');
       const token = ++_admRenderToken;
@@ -3340,7 +3400,7 @@
           const file = e.target.files?.[0]; if (!file) return;
           const r = new FileReader();
           r.onload = async () => {
-            try { const parsed = JSON.parse(r.result); dbData = { ...DEFAULT_STATE(), ...parsed }; await saveDB(); applyBrandAndTheme(); renderAdminTab('settings', { skipSkeleton: true }); showToast(t('save')); }
+            try { const parsed = JSON.parse(r.result); if (!isSafeBackup(parsed)) throw new Error('unsafe'); dbData = { ...DEFAULT_STATE(), ...parsed }; await saveDB(); applyBrandAndTheme(); renderAdminTab('settings', { skipSkeleton: true }); showToast(t('save')); }
             catch (_) { showToast('Invalid JSON'); }
           };
           r.readAsText(file);

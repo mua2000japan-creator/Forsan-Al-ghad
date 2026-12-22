@@ -1,5 +1,5 @@
 // Forsan Al-Ghad service worker: app shell + CDN libraries cached for offline use.
-const CACHE = 'forsan-v1';
+const CACHE = 'forsan-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const CDN = [
   'https://cdn.tailwindcss.com/3.4.17',
@@ -38,7 +38,8 @@ self.addEventListener('fetch', (event) => {
       try {
         const res = await fetch(req);
         const cache = await caches.open(CACHE);
-        cache.put('./index.html', res.clone());
+        const root = new URL('./', self.location).pathname;
+        if (res.ok && (url.pathname === root || url.pathname === root + 'index.html')) cache.put('./index.html', res.clone());
         return res;
       } catch (_) {
         return (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
